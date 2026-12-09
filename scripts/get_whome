@@ -1,0 +1,9 @@
+#!/bin/bash
+
+cd /mnt/c/Windows || exit 1
+
+win_home=$(powershell.exe -NoProfile -Command '$env:USERPROFILE' | tr -d '\r')
+
+[ -n "$win_home" ] || exit 1
+
+wslpath "$win_home"

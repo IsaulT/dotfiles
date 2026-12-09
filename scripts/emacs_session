@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# Session name
+S="emacs"
+
+# Open emacs session at @HOME
+tmux new-session -d -s "$S" -c "$HOME"
+
+# Split horizontally
+tmux split-window -v -t "$S" -c "$HOME"
+
+# Execute emacs on down frame
+tmux send-keys -t "$S:0.1" "emacs" C-m
+
+# Move to up frame
+tmux send-keys -t "$S:0.0"
+
+# Attach session
+tmux attach-session -t "$S"
+
